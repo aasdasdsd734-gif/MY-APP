@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Осенняя Коллекция - Модная Одежда</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .autumn-bg {
+            background: linear-gradient(135deg, #8B4513 0%, #CD853F 25%, #DEB887 50%, #F4A460 75%, #D2691E 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .autumn-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 140, 0, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 69, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(139, 69, 19, 0.4) 0%, transparent 50%);
+            animation: backgroundShift 8s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(20px) translateY(-10px); }
+        }
+        
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #FF6B35;
+            border-radius: 0 100% 0 100%;
+            animation: fall linear infinite;
+        }
+        
+        .leaf:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; background: #FF8C42; }
+        .leaf:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 2s; background: #FF6B35; }
+        .leaf:nth-child(3) { left: 30%; animation-duration: 12s; animation-delay: 4s; background: #C73E1D; }
+        .leaf:nth-child(4) { left: 40%; animation-duration: 9s; animation-delay: 1s; background: #8B4513; }
+        .leaf:nth-child(5) { left: 60%; animation-duration: 11s; animation-delay: 3s; background: #FF8C42; }
+        .leaf:nth-child(6) { left: 70%; animation-duration: 13s; animation-delay: 5s; background: #D2691E; }
+        .leaf:nth-child(7) { left: 80%; animation-duration: 7s; animation-delay: 1.5s; background: #FF6B35; }
+        .leaf:nth-child(8) { left: 90%; animation-duration: 14s; animation-delay: 6s; background: #C73E1D; }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .btn-autumn {
+            background: linear-gradient(45deg, #FF6B35, #FF8C42);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-autumn:hover {
+            background: linear-gradient(45deg, #C73E1D, #FF6B35);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 107, 53, 0.8); }
+        }
+    </style>
+</head>
+<body class="h-full font-sans">
+    <div class="autumn-bg min-h-full relative">
+        <!-- Падающие листья -->
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        <div class="leaf"></div>
+        
+        <!-- Навигация -->
+        <nav class="relative z-10 p-6">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <h1 class="text-3xl font-bold text-white fade-in">🍂 Осенний Стиль</h1>
+                <div class="hidden md:flex space-x-8 text-white">
+                    <a href="#" class="hover:text-orange-200 transition-colors">Главная</a>
+                    <a href="#collection" class="hover:text-orange-200 transition-colors">Коллекция</a>
+                    <a href="#about" class="hover:text-orange-200 transition-colors">О нас</a>
+                    <a href="#contact" class="hover:text-orange-200 transition-colors">Контакты</a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Главный баннер -->
+        <header class="relative z-10 text-center py-20 px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl md:text-7xl font-bold text-white mb-6 fade-in">
+                    Осенняя Коллекция 2024
+                </h2>
+                <p class="text-xl md:text-2xl text-orange-100 mb-8 fade-in">
+                    Согревающая одежда для прохладных дней
+                </p>
+                <button class="btn-autumn text-white px-8 py-4 rounded-full text-lg font-semibold pulse-glow">
+                    Посмотреть коллекцию
+                </button>
+            </div>
+        </header>
+        
+        <!-- Коллекция товаров -->
+        <main id="collection" class="relative z-10 py-16 px-6">
+            <div class="max-w-7xl mx-auto">
+                <h3 class="text-4xl font-bold text-white text-center mb-12">Наша Коллекция</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Товар 1 -->
+                    <div class="card-hover bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+                        <div class="w-full h-64 bg-gradient-to-br from-orange-400 to-red-500 rounded-xl mb-4 flex items-center justify-center">
+                            <span class="text-6xl">🧥</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Осеннее пальто</h4>
+                        <p class="text-gray-600 mb-4">Стильное пальто из натуральной шерсти для комфорта в прохладную погоду</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">12 990 ₽</span>
+                            <button class="btn-autumn text-white px-6 py-2 rounded-full">Купить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 2 -->
+                    <div class="card-hover bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+                        <div class="w-full h-64 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl mb-4 flex items-center justify-center">
+                            <span class="text-6xl">👕</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Теплый свитер</h4>
+                        <p class="text-gray-600 mb-4">Мягкий кашемировый свитер с уютным воротником-гольф</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">7 490 ₽</span>
+                            <button class="btn-autumn text-white px-6 py-2 rounded-full">Купить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 3 -->
+                    <div class="card-hover bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+                        <div class="w-full h-64 bg-gradient-to-br from-red-400 to-orange-600 rounded-xl mb-4 flex items-center justify-center">
+                            <span class="text-6xl">👢</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Осенние ботинки</h4>
+                        <p class="text-gray-600 mb-4">Водонепроницаемые ботинки из натуральной кожи</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">9 990 ₽</span>
+                            <button class="btn-autumn text-white px-6 py-2 rounded-full">Купить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 4 -->
+                    <div class="card-hover bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+                        <div class="w-full h-64 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl mb-4 flex items-center justify-center">
+                            <span class="text-6xl">🧣</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Шерстяной шарф</h4>
+                        <p class="text-gray-600 mb-4">Мягкий шарф из мериносовой шерсти в осенних тонах</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">3 490 ₽</span>
+                            <button class="btn-autumn text-white px-6 py-2 rounded-full">Купить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 5 -->
+                    <div class="card-hover bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+                        <div class="w-full h-64 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-xl mb-4 flex items-center justify-center">
+                            <span class="text-6xl">👖</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Джинсы</h4>
+                        <p class="text-gray-600 mb-4">Классические джинсы прямого кроя из плотного денима</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">5 990 ₽</span>
+                            <button class="btn-autumn text-white px-6 py-2 rounded-full">Купить</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Товар 6 -->
+                    <div class="card-hover bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg">
+                        <div class="w-full h-64 bg-gradient-to-br from-red-500 to-orange-700 rounded-xl mb-4 flex items-center justify-center">
+                            <span class="text-6xl">🧢</span>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">Осенняя шапка</h4>
+                        <p class="text-gray-600 mb-4">Стильная вязаная шапка с помпоном из натуральной шерсти</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-orange-600">2 490 ₽</span>
+                            <button class="btn-autumn text-white px-6 py-2 rounded-full">Купить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- О нас -->
+        <section id="about" class="relative z-10 py-16 px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-4xl font-bold text-white mb-8">О нашем бренде</h3>
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+                    <p class="text-lg text-gray-700 mb-6">
+                        Мы создаем одежду, которая согревает не только тело, но и душу. Наша осенняя коллекция 
+                        вдохновлена красотой природы в это волшебное время года.
+                    </p>
+                    <p class="text-lg text-gray-700">
+                        Каждая вещь создана с любовью и вниманием к деталям, чтобы вы чувствовали себя 
+                        комфортно и стильно в любую погоду.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Контакты -->
+        <footer id="contact" class="relative z-10 py-16 px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-4xl font-bold text-white mb-8">Свяжитесь с нами</h3>
+                <div class="bg-white/90 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">📍 Адрес</h4>
+                            <p class="text-gray-600">Москва, ул. Осенняя, 15</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">📞 Телефон</h4>
+                            <p class="text-gray-600">+7 (495) 123-45-67</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-800 mb-2">✉️ Email</h4>
+                            <p class="text-gray-600">info@autumn-style.ru</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Плавная прокрутка к разделам
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Анимация появления карточек при прокрутке
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.8s ease-in forwards';
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+        
+        // Обработка кнопок "Купить"
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Купить')) {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Создаем уведомление
+                    const notification = document.createElement('div');
+                    notification.className = 'fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300';
+                    notification.textContent = 'Товар добавлен в корзину! 🛒';
+                    document.body.appendChild(notification);
+                    
+                    // Показываем уведомление
+                    setTimeout(() => {
+                        notification.style.transform = 'translateX(0)';
+                    }, 100);
+                    
+                    // Скрываем уведомление через 3 секунды
+                    setTimeout(() => {
+                        notification.style.transform = 'translateX(full)';
+                        setTimeout(() => {
+                            document.body.removeChild(notification);
+                        }, 300);
+                    }, 3000);
+                });
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9919c9fc72d74637',t:'MTc2MDk3NjY2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
